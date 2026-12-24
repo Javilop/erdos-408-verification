@@ -1,0 +1,32 @@
+name: Verify Erdős 408
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.35.0-rc3/lean-4.35.0-rc3-linux.tar.zst
+          echo "1526de16c0496f16b46a168f26c990af4e3796505273c3342fec17d72d763997  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.35.0-rc3-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Verify the proof, density transfer, variants and kernel replay
+        run: python3 -u verify.py

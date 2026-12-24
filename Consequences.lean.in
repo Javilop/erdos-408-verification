@@ -1,0 +1,18 @@
+theorem distribution_up_to :
+    ∃ F : ℝ → ℝ, Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1) ∧
+      ∀ c : ℝ, ContinuousAt F c →
+        PositiveDensity {n : ℕ | (f n : ℝ) / Real.log n ≤ c} (F c) :=
+  positive_i Erdos408.erdos_408.parts.i
+
+theorem concentration_up_to :
+    ∃ α : ℝ, ∀ ε > (0 : ℝ),
+      PositiveDensity {n : ℕ | |(f n : ℝ) / Real.log n - α| < ε} 1 :=
+  positive_ii Erdos408.erdos_408.parts.ii
+
+theorem single_set :
+    ∃ α : ℝ, 1 / Real.log 3 ≤ α ∧ α ≤ 1 / Real.log 2 ∧
+      (Good α).HasDensity 1 ∧ PositiveDensity (Good α) 1 ∧
+      NeBot (atTop ⊓ principal (Good α)) ∧
+      Tendsto (fun n : ℕ => (f n : ℝ) / Real.log n)
+        (atTop ⊓ principal (Good α)) (𝓝 α) :=
+  from_rate Erdos408.normal_order_rate

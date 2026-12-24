@@ -1,0 +1,24 @@
+module
+public import Bridge408
+
+open Filter
+open scoped Topology
+namespace FC408
+
+example (h : Erdos408.PartI) :
+    ∃ F : ℝ → ℝ, Monotone F ∧ Tendsto F atBot (𝓝 0) ∧ Tendsto F atTop (𝓝 1) ∧
+      ∀ c : ℝ, {n : ℕ | (f n : ℝ) / Real.log n ≤ c}.HasDensity (F c) :=
+  transfer_i h -- reject
+
+example (h : Erdos408.PartII) :
+    ∃ α : ℝ, ∀ ε ≥ (0 : ℝ),
+      {n : ℕ | |(f n : ℝ) / Real.log n - α| < ε}.HasDensity 1 :=
+  transfer_ii h -- reject
+
+example (S A : Set ℕ) (d : ℝ) (h : Erdos408.HasDensity S d) : S.HasDensity d A :=
+  (density_iff S d).mpr h -- reject
+
+example (h : Erdos408.PartII) : ∃ α, (Level α).HasDensity 1 :=
+  transfer_ii h -- reject
+
+end FC408
